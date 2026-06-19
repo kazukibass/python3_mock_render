@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}使い方{% endblock %}
+{% block header %}使い方{% endblock %}
+{% block content %}
+  <p class="lead">このアプリは Python の模擬試験です。各問題を読んで、正しい選択肢を選んでください。</p>
+  <ul>
+    <li>問題はランダム出題です。</li>
+    <li>途中で「中断」ボタンを押すと、今までの正解数を表示します。</li>
+    <li>最後まで回答すると、結果画面で成績を確認できます。</li>
+  </ul>
+  <p><a href="{{ url_for('index') }}">トップに戻る</a></p>
+{% endblock %}

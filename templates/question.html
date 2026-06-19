@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}問題 {{ current }}/{{ total }}{% endblock %}
+{% block header %}問題 {{ current }}/{{ total }}{% endblock %}
+{% block content %}
+  <div class="progress"><div class="progress-fill" style="width: {{ (current / total) * 100 }}%;"></div></div>
+  <p class="lead">{{ question.question }}</p>
+  {% if question.code %}
+    <pre>{{ question.code }}</pre>
+  {% endif %}
+  <form action="{{ url_for('answer') }}" method="post">
+    <input type="hidden" name="qid" value="{{ qid }}">
+    {% set labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] %}
+    {% for choice in shuffled_choices %}
+      <div class="choice">
+        <label>
+          <input type="radio" name="choice" value="{{ loop.index0 }}" required>
+          <strong>{{ labels[loop.index0] }}</strong> {{ choice }}
+        </label>
+      </div>
+    {% endfor %}
+    <div class="actions">
+      <button class="primary" type="submit">回答する</button>
+      <a class="button secondary" href="{{ url_for('result') }}">中断</a>
+    </div>
+  </form>
+{% endblock %}

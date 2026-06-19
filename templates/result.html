@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}結果{% endblock %}
+{% block header %}結果{% endblock %}
+{% block content %}
+  {% if finished %}
+    <p class="lead">全{{ total }}問中 {{ score }}問正解でした。</p>
+  {% else %}
+    <p class="lead">ここまでの正解数は {{ score }}/{{ answered }} です。</p>
+    <p>残りの問題は {{ total - answered }} 問です。</p>
+  {% endif %}
+  
+  {% if history %}
+    <h2>回答結果一覧</h2>
+    <p>正答率: {{ ((score / answered) * 100) | round(1) }}%</p>
+    <ul class="problem-list">
+      {% for idx in range(history|length) %}
+        {% set item = history[idx] %}
+        {% set problem = python_mock_exam[item.qid] %}
+        <li class="problem-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+          <a href="#problem-{{ item.qid }}" class="problem-link" onclick="event.preventDefault(); showProblem({{ item.qid }});">
+            <span class="problem-num">第{{ idx + 1 }}問</span>
+            <span class="problem-question">{{ problem.question }}</span>
+            <span class="problem-status {% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
+              {% if item.is_correct %}✓ 正解{% else %}✗ 不正解{% endif %}
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    
+    <div id="problem-detail-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeProblem()">&times;</button>
+        <div id="problem-detail-body"></div>
+      </div>
+    </div>
+  {% endif %}
+  
+  <div class="actions">
+    <form action="{{ url_for('start') }}" method="get">
+      <button class="primary" type="submit">もう一度挑戦する</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">トップに戻る</a></p>
+  </div>
+  
+  <script>
+    function showProblem(qid) {
+      fetch(`/problem_detail/${qid}`)
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById('problem-detail-body').innerHTML = html;
+          document.getElementById('problem-detail-modal').style.display = 'flex';
+        });
+    }
+    function closeProblem() {
+      document.getElementById('problem-detail-modal').style.display = 'none';
+    }
+  </script>
+{% endblock %}

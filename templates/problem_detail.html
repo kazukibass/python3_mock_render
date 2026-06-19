@@ -1,0 +1,23 @@
+<div class="problem-detail">
+  <h3>{{ question.question }}</h3>
+  {% if question.code %}
+    <pre>{{ question.code }}</pre>
+  {% endif %}
+  
+  <div class="answer-section">
+    <p><strong>あなたの回答:</strong> <span class="user-answer">{{ selected }}</span></p>
+    <p><strong>正答:</strong> <span class="correct-answer">{{ correct }}</span></p>
+    <p class="result-message {% if is_correct %}correct-message{% else %}incorrect-message{% endif %}">
+      {% if is_correct %}✓ 正解！{% else %}✗ 不正解{% endif %}
+    </p>
+  </div>
+  {% if question.explanation %}
+  <div class="explanation-box">
+    <p><strong>【解説】</strong>{{ question.explanation }}</p>
+  </div>
+  {% endif %}
+  
+  <div class="modal-footer">
+    <button class="button secondary" onclick="closeProblem()">リストに戻る</button>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if is_correct %}○正解！{% else %}×不正解{% endif %}{% endblock %}
+{% block header %}{% if is_correct %}○正解！{% else %}×不正解{% endif %}{% endblock %}
+{% block content %}
+  <p class="lead">あなたの回答: {{ selected }}</p>
+  <p>答え: {{ correct }}</p>
+  {% if explanation %}
+  <div class="explanation-box">
+    <p><strong>【解説】</strong>{{ explanation }}</p>
+  </div>
+  {% endif %}
+  <p>現在の得点: {{ score }}/{{ total }}</p>
+  <div class="actions">
+    <form action="{{ next_url }}" method="get">
+      <button class="primary" type="submit">{{ next_label }}</button>
+    </form>
+    <a class="button secondary" href="{{ url_for('result') }}">中断</a>
+  </div>
+{% endblock %}
