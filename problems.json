@@ -26,5 +26,12 @@
     "description": "Python3エンジニア認定基礎試験の出題傾向を意識した実践的な問題集その2",
     "difficulty": "上級",
     "file": "sets/python_advanced2.json"
+  },
+  {
+  "id": "python_advanced3",
+  "title": "Python 上級3",
+  "description": "Python3エンジニア認定基礎試験の出題傾向を意識した実践的な問題集その3",
+  "difficulty": "上級",
+  "file": "sets/python_advanced3.json"
   }
 ]
